@@ -21,8 +21,6 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: READ_DATABASE_URL
-        sync: false
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_ANON_KEY
@@ -48,12 +46,6 @@ services:
       - key: ONLINE_JUDGE_SAMPLE_RATE
         value: "0.05"
       - key: COHERE_API_KEY
-        sync: false
-      - key: LANGFUSE_PUBLIC_KEY
-        sync: false
-      - key: LANGFUSE_SECRET_KEY
-        sync: false
-      - key: LANGFUSE_HOST
         sync: false
       - key: REDIS_URL
         value: ""
