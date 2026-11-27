@@ -6,6 +6,8 @@ A RAG assistant over SEC 10-K and 10-Q filings that streams answers sentence by 
 
 **Stack:** FastAPI · LangGraph · PostgreSQL (`pgvector` + full-text search) · Redis · React · TypeScript
 
+> **History:** Development history is kept private because early commits contained config and test data. This repo is a clean export of the final tree.
+
 ## Status and Demo
 
 **Status:** In development. Offline checks and PR CI workflows exist; live deployment smoke testing, post-fix full quality evaluation, integration test re-verification on the current version, and live fallback model configuration remain pending. The last recorded full-pipeline baseline failed its faithfulness and numeric exactness gates.
