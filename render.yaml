@@ -1,0 +1,129 @@
+# Render Blueprint for Footnote (Architecture §12)
+# - Paid API web service (avoids free-tier cold-sleep latency violations)
+# - Managed Key Value (Redis) for rate limiting and exact-match caching
+# - Static site SPA with rewrite to /index.html
+# - Worker and 30-min discovery cron share the backend Docker image (M5)
+# Secrets and dashboard keys remain sync: false (never committed).
+
+services:
+  - type: web
+    name: footnote-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    preDeployCommand: uv run alembic upgrade head
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: READ_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: ALLOWED_EMAIL_DOMAINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-5.4-mini-2026-03-17
+      - key: JUDGE_CHAT_MODEL
+        value: gpt-5.4-nano-2026-03-17
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: DAILY_SPEND_CAP_USD
+        value: "0.05"
+      - key: ONLINE_JUDGE_SAMPLE_RATE
+        value: "0.05"
+      - key: COHERE_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: footnote-redis
+          property: connectionString
+
+  - type: worker
+    name: footnote-worker
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    dockerCommand: uv run python -m app.ingestion.worker
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: EDGAR_USER_AGENT
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: footnote-redis
+          property: connectionString
+
+  - type: cron
+    name: footnote-discovery
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    schedule: "*/30 * * * *"
+    dockerCommand: uv run python -m app.ingestion.discovery
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: EDGAR_USER_AGENT
+        sync: false
+
+  - type: redis
+    name: footnote-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+
+  - type: web
+    name: footnote-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_APP_NAME
+        value: Footnote
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false

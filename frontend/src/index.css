@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --fn-canvas: #f6f7f6;
+  --fn-sidebar: #ebedeb;
+  --fn-surface: #ffffff;
+  --fn-border: #dce0dd;
+}
+
+.dark {
+  --fn-canvas: #0e1311;
+  --fn-sidebar: #151b18;
+  --fn-surface: #18201d;
+  --fn-border: #2b3531;
+}

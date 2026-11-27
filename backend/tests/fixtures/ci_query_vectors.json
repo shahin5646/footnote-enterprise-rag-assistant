@@ -1,0 +1,23 @@
+[
+  {
+    "id": "G01",
+    "ticker": "AAPL",
+    "query": "How did Apple's iPhone net sales change in fiscal 2025?",
+    "gold_chunk_id": "c_v1_2315280563476afbdee9ff47",
+    "dimensions": 1536
+  },
+  {
+    "id": "G03",
+    "ticker": "AMZN",
+    "query": "What was AWS operating income in 2024, and what was it in 2023?",
+    "gold_chunk_id": "c_v1_6eb6fa3c9b3fa327737097ae",
+    "dimensions": 1536
+  },
+  {
+    "id": "G04",
+    "ticker": "AMZN",
+    "query": "What were AWS net sales in 2024?",
+    "gold_chunk_id": "c_v1_e47c8ef32dab7f0a939079d4",
+    "dimensions": 1536
+  }
+]

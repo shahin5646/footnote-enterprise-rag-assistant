@@ -1,0 +1,26 @@
+{
+  "parser_commit": "97a0656",
+  "ingestion_file_hashes": {
+    "backend/src/app/ingestion/parser.py": "c6cc47e62ec31876ed5337a5c8316925588724135db4995725598755f9ac6497",
+    "backend/src/app/ingestion/chunker.py": "9dd565d19071b7dd6d71ce4811d2fac9db806c25a46a0107a04340bb6a2e5d37",
+    "backend/src/app/ingestion/pipeline.py": "99ddd7733959e750b9e4b0f7a4fb54febd68021009b4c5c4a5bcfda1d7db6463",
+    "backend/src/app/ingestion/embed.py": "ae05e4e5cb7ce72d496e03f1921187c30cae8613dd0e8152d46a903d4a0d9f2d"
+  },
+  "filings": [
+    {
+      "ticker": "AAPL",
+      "fiscal_year": 2025,
+      "accession": "0000320193-25-000079"
+    },
+    {
+      "ticker": "AAPL",
+      "fiscal_year": 2021,
+      "accession": "0000320193-21-000105"
+    },
+    {
+      "ticker": "AMZN",
+      "fiscal_year": 2024,
+      "accession": "0001018724-25-000004"
+    }
+  ]
+}

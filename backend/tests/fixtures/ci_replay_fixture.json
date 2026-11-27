@@ -1,0 +1,47 @@
+[
+  {
+    "id": "G01",
+    "label": "iPhone net sales",
+    "question": "How did Apple's iPhone net sales change in fiscal 2025?",
+    "answer": "Apple\u2019s iPhone net sales increased to $209,586 million in fiscal 2025 from $201,183 million in fiscal 2024, a 4% increase. [P1]",
+    "chunk_ids": [
+      "c_v1_2315280563476afbdee9ff47"
+    ],
+    "expected_verified": true
+  },
+  {
+    "id": "G03",
+    "label": "AWS operating income",
+    "question": "What was AWS operating income in 2024, and what was it in 2023?",
+    "answer": "AWS operating income was $39,834 million in fiscal 2024 and $24,631 million in fiscal 2023 [P3].",
+    "chunk_ids": [
+      "c_v1_6eb6fa3c9b3fa327737097ae"
+    ],
+    "expected_verified": true
+  },
+  {
+    "id": "G04",
+    "label": "AWS net sales",
+    "question": "What were AWS net sales in 2024?",
+    "answer": "AWS net sales were $107,556 million in fiscal 2024, up from $90,757 million in fiscal 2023. [P2]",
+    "chunk_ids": [
+      "c_v1_e47c8ef32dab7f0a939079d4"
+    ],
+    "expected_verified": true
+  },
+  {
+    "id": "G16",
+    "label": "iPhone net sales FY21-FY25 growth",
+    "question": "How did Apple's iPhone net sales change between fiscal 2021 and fiscal 2025?",
+    "answer": "Apple\u2019s iPhone net sales increased from $191,973 million in fiscal 2021 to $209,586 million in fiscal 2025, a rise of $17,613 million. [P5] [P1]",
+    "chunk_ids": [
+      "c_v1_2315280563476afbdee9ff47",
+      "c_v1_9ca0cf6e64476682cf74bbc7"
+    ],
+    "expected_verified": false,
+    "unverified_expected": [
+      "$17,613"
+    ],
+    "comment": "Fails due to same-chunk rule; must be revisited when calculated-numbers rule is implemented (M3)."
+  }
+]

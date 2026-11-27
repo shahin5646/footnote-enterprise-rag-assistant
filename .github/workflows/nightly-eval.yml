@@ -1,0 +1,105 @@
+# Nightly & On-Demand M8 Golden Evaluation Workflow
+# Runs deterministic $0.00 offline checks unconditionally, and guarded live mini-replay when FOOTNOTE_CI_API_KEY is configured.
+
+name: Nightly Golden Evaluation
+
+on:
+  schedule:
+    # Nightly at 04:00 UTC
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      split:
+        description: 'Dataset split for guarded live check (dev only unless release gate)'
+        required: false
+        default: 'dev'
+      max_spend_usd:
+        description: 'Cumulative API spend ceiling for live mini-eval'
+        required: false
+        default: '0.03'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-eval-gate:
+    name: M8 Offline Golden Gate ($0.00)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run Offline Validator Replay & Golden Gate Suite
+        run: |
+          uv run python scripts/ci_tier1_summary.py
+          uv run pytest tests/unit/test_ci_validator_replay.py tests/unit/test_m4_eval_and_judge.py tests/unit/test_m7_fallback_and_telemetry.py -v
+
+  guarded-live-mini-replay:
+    name: Guarded Live Mini Golden Replay (Report-Only)
+    if: github.event_name != 'pull_request'
+    needs: offline-eval-gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run Guarded Mini Replay (G01, G03, G04)
+        env:
+          FOOTNOTE_CI_API_KEY: ${{ secrets.FOOTNOTE_CI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.FOOTNOTE_CI_API_KEY }}
+        run: |
+          if [ -z "$FOOTNOTE_CI_API_KEY" ]; then
+            echo "::notice title=Missing Secret::FOOTNOTE_CI_API_KEY secret is not configured. Skipping live mini-replay."
+            echo "### Guarded Live Mini Replay" >> $GITHUB_STEP_SUMMARY
+            echo "Status: **SKIPPED (secret missing, $0.00 spent)**" >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+
+          set +e
+          uv run python -m evals.run \
+            --dataset golden_v1 \
+            --split "${{ github.event.inputs.split || 'dev' }}" \
+            --ids G01,G03,G04 \
+            --mode retrieval \
+            --retrieval-method hybrid \
+            --max-spend "${{ github.event.inputs.max_spend_usd || '0.03' }}" \
+            --gate
+          EXIT_CODE=$?
+          set -e
+
+          echo "### Guarded Live Mini Replay" >> $GITHUB_STEP_SUMMARY
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::warning title=Nightly Live Eval Notice::Mini replay exited $EXIT_CODE (report-only)."
+            echo "Status: **WARN (exit $EXIT_CODE, report-only)**" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "Status: **PASSED**" >> $GITHUB_STEP_SUMMARY
+          fi

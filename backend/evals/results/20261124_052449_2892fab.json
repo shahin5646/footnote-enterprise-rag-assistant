@@ -1,0 +1,1400 @@
+{
+  "timestamp": "20261124_052449",
+  "commit": "2892fab",
+  "dirty": false,
+  "split": "dev",
+  "mode": "retrieval",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "config": {
+    "retrieval_method": "rerank",
+    "rerank_model": "rerank-v3.5",
+    "embedding_model": "text-embedding-3-small",
+    "chat_model": "gpt-5.4-mini-2026-03-17",
+    "fallback_model": ""
+  },
+  "summaries": {
+    "dev": {
+      "total_questions": 20,
+      "evaluable_questions": 15,
+      "not_ingested_questions": 0,
+      "refusal_coverage_questions": 5,
+      "wrong_fiscal_year_count": 6,
+      "recall_at_1": 0.5333333333333333,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "mean_faithfulness": null,
+      "numeric_exactness_rate": null,
+      "mean_correctness": null,
+      "golden_facts_pass_count": 0,
+      "golden_facts_eval_count": 0,
+      "numeric_grounding_pass_count": 0,
+      "unit_check_pass_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "total_cost_usd": 0.04
+    },
+    "heldout": {
+      "total_questions": 0,
+      "evaluable_questions": 0,
+      "not_ingested_questions": 0,
+      "refusal_coverage_questions": 0,
+      "wrong_fiscal_year_count": 0,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mean_faithfulness": null,
+      "numeric_exactness_rate": null,
+      "mean_correctness": null,
+      "golden_facts_pass_count": 0,
+      "golden_facts_eval_count": 0,
+      "numeric_grounding_pass_count": 0,
+      "unit_check_pass_count": 0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "total_cost_usd": 0
+    }
+  },
+  "questions": [
+    {
+      "id": "G01",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "aapl_fy2025"
+      ],
+      "gold_pages": {
+        "aapl_fy2025": [
+          23
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_2315280563476afbdee9ff47",
+        "c_v1_f9286a5a815f58533691120d",
+        "c_v1_02451ae7f3b7623c972de396",
+        "c_v1_de855a32e421354332ae2db7",
+        "c_v1_ce24cb985e15196ca17c0acc"
+      ],
+      "retrieved_pages": [
+        23,
+        23,
+        22,
+        22,
+        36
+      ],
+      "cosine_distances": [
+        0.07065549999999998,
+        0.08133699999999999,
+        0.09567826999999995,
+        0.12318593,
+        0.12965570000000004
+      ],
+      "top1_score": 0.9293445,
+      "top5_score": 0.8703443,
+      "similarity_scores": [
+        0.9293445,
+        0.918663,
+        0.90432173,
+        0.87681407,
+        0.8703443
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.8384134999942034,
+      "rerank_latency_ms": 838.4134999942034,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G03",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "amzn_fy2024"
+      ],
+      "gold_pages": {
+        "amzn_fy2024": [
+          27,
+          66
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_c7c1e10156ebc1b401e1a99b",
+        "c_v1_6eb6fa3c9b3fa327737097ae",
+        "c_v1_1ec72967fa3d4f2743b2e9fb",
+        "c_v1_ca73b86c873bdfb2b4119085",
+        "c_v1_ec01058395fe0c0c36184f56"
+      ],
+      "retrieved_pages": [
+        27,
+        27,
+        66,
+        69,
+        68
+      ],
+      "cosine_distances": [
+        0.049879600000000024,
+        0.051115800000000045,
+        0.05660533999999995,
+        0.10002244000000005,
+        0.24994079999999996
+      ],
+      "top1_score": 0.9501204,
+      "top5_score": 0.7500592,
+      "similarity_scores": [
+        0.9501204,
+        0.9488842,
+        0.94339466,
+        0.89997756,
+        0.7500592
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5866284999938216,
+      "rerank_latency_ms": 586.6284999938216,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G04",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "amzn_fy2024"
+      ],
+      "gold_pages": {
+        "amzn_fy2024": [
+          24,
+          66,
+          67
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_e47c8ef32dab7f0a939079d4",
+        "c_v1_f4a21b1386949a5bfb4fe225",
+        "c_v1_75570087ff9eeca7a3ab36b3",
+        "c_v1_a9ed7f95c0493ff5eca37909",
+        "c_v1_41b277b4028e2d4e252aadff"
+      ],
+      "retrieved_pages": [
+        24,
+        67,
+        24,
+        24,
+        25
+      ],
+      "cosine_distances": [
+        0.04217833000000004,
+        0.06074619999999997,
+        0.07111860000000003,
+        0.07823986000000005,
+        0.10630930000000005
+      ],
+      "top1_score": 0.95782167,
+      "top5_score": 0.8936907,
+      "similarity_scores": [
+        0.95782167,
+        0.9392538,
+        0.9288814,
+        0.92176014,
+        0.8936907
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5998127000057139,
+      "rerank_latency_ms": 599.8127000057139,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G06",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "googl_fy2023"
+      ],
+      "gold_pages": {
+        "googl_fy2023": [
+          35,
+          63
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_0d8f5535f9fd216d7dcd7198",
+        "c_v1_ce764d1fb7d1a7ad19030d40",
+        "c_v1_b082d20b2b131cbcb8cefc9e",
+        "c_v1_4ea65e606138cd2a3cbd8980",
+        "c_v1_fddb9a34124e4c68098d4bb3"
+      ],
+      "retrieved_pages": [
+        36,
+        35,
+        35,
+        63,
+        64
+      ],
+      "cosine_distances": [
+        0.03794575,
+        0.04124159999999999,
+        0.042083740000000036,
+        0.0510022,
+        0.08582400000000001
+      ],
+      "top1_score": 0.96205425,
+      "top5_score": 0.914176,
+      "similarity_scores": [
+        0.96205425,
+        0.9587584,
+        0.95791626,
+        0.9489978,
+        0.914176
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5168526000052225,
+      "rerank_latency_ms": 516.8526000052225,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G07",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "msft_fy2025"
+      ],
+      "gold_pages": {
+        "msft_fy2025": [
+          50
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_339c2c06f48c006d794cd89e",
+        "c_v1_10497c1288fc5876691fe5e5",
+        "c_v1_77ff1ff00a85872e515e0ce6",
+        "c_v1_e18d2163e4cba38f0a43459f",
+        "c_v1_8ca6f23a9ea6dc8e9ca0cf39"
+      ],
+      "retrieved_pages": [
+        50,
+        38,
+        38,
+        85,
+        85
+      ],
+      "cosine_distances": [
+        0.06632070000000001,
+        0.09208983000000004,
+        0.09487020000000002,
+        0.1008696,
+        0.10787820000000004
+      ],
+      "top1_score": 0.9336793,
+      "top5_score": 0.8921218,
+      "similarity_scores": [
+        0.9336793,
+        0.90791017,
+        0.9051298,
+        0.8991304,
+        0.8921218
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5639757000026293,
+      "rerank_latency_ms": 563.9757000026293,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G09",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "nvda_fy2025"
+      ],
+      "gold_pages": {
+        "nvda_fy2025": [
+          80
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_e3a1c6c761a667da4508879d",
+        "c_v1_be5dd157b9ff6a1eb4fb4b4d",
+        "c_v1_b0b86a86df05c77ff75142fb",
+        "c_v1_5a5f23b8c03b5dc69b19c8b4",
+        "c_v1_b5f90df455107f8b595992f8"
+      ],
+      "retrieved_pages": [
+        80,
+        70,
+        42,
+        36,
+        79
+      ],
+      "cosine_distances": [
+        0.055244269999999984,
+        0.14032423000000005,
+        0.15111509999999995,
+        0.15784925000000005,
+        0.53050348
+      ],
+      "top1_score": 0.94475573,
+      "top5_score": 0.46949652,
+      "similarity_scores": [
+        0.94475573,
+        0.85967577,
+        0.8488849,
+        0.84215075,
+        0.46949652
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.6153239000122994,
+      "rerank_latency_ms": 615.3239000122994,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G11",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "aapl_fy2023"
+      ],
+      "gold_pages": {
+        "aapl_fy2023": [
+          22
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_4d5b3672a2ddfaef42df1f90",
+        "c_v1_04b444c60184be821dc051fe",
+        "c_v1_c3701261cfd9203763a42a4c",
+        "c_v1_0339daa844e8c0f8fd4f458f",
+        "c_v1_36eba99f17ff11834ece9527"
+      ],
+      "retrieved_pages": [
+        22,
+        35,
+        22,
+        35,
+        28
+      ],
+      "cosine_distances": [
+        0.07158450000000005,
+        0.10946727,
+        0.1377988,
+        0.14461904999999997,
+        0.1535362
+      ],
+      "top1_score": 0.9284155,
+      "top5_score": 0.8464638,
+      "similarity_scores": [
+        0.9284155,
+        0.89053273,
+        0.8622012,
+        0.85538095,
+        0.8464638
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5290418000076897,
+      "rerank_latency_ms": 529.0418000076897,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G12",
+      "split": "dev",
+      "type": "number_lookup",
+      "status": "evaluable",
+      "required_filings": [
+        "nvda_fy2025"
+      ],
+      "gold_pages": {
+        "nvda_fy2025": [
+          41,
+          80
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_9d848bc425f86c34dcac502e",
+        "c_v1_d45963ba45520c0f1bd5cbab",
+        "c_v1_5cc11af333fa7490d2c446b2",
+        "c_v1_84009b112c13ea700133660d",
+        "c_v1_dae6cc1dc42347a5ee286361"
+      ],
+      "retrieved_pages": [
+        23,
+        41,
+        69,
+        41,
+        80
+      ],
+      "cosine_distances": [
+        0.058900830000000015,
+        0.06838166999999995,
+        0.09527350000000001,
+        0.09547572999999998,
+        0.09588129999999995
+      ],
+      "top1_score": 0.94109917,
+      "top5_score": 0.9041187,
+      "similarity_scores": [
+        0.94109917,
+        0.93161833,
+        0.9047265,
+        0.90452427,
+        0.9041187
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5767378000018653,
+      "rerank_latency_ms": 576.7378000018653,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G14",
+      "split": "dev",
+      "type": "text_summary",
+      "status": "evaluable",
+      "required_filings": [
+        "nvda_fy2024"
+      ],
+      "gold_pages": {
+        "nvda_fy2024": [
+          10,
+          35
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_a33c3c414fbf3b128d12bd90",
+        "c_v1_3270f86a2a3d442d7f926bcc",
+        "c_v1_e7280ad20d275fb0e716b7bf",
+        "c_v1_e83e952cae218c0cede6edd0",
+        "c_v1_82070563a852daa4c9b3011f"
+      ],
+      "retrieved_pages": [
+        27,
+        27,
+        10,
+        26,
+        25
+      ],
+      "cosine_distances": [
+        0.08400289999999999,
+        0.09981172999999999,
+        0.12018013000000005,
+        0.1267741,
+        0.13586116000000004
+      ],
+      "top1_score": 0.9159971,
+      "top5_score": 0.86413884,
+      "similarity_scores": [
+        0.9159971,
+        0.90018827,
+        0.87981987,
+        0.8732259,
+        0.86413884
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.6381435999937821,
+      "rerank_latency_ms": 638.1435999937821,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G15",
+      "split": "dev",
+      "type": "text_summary",
+      "status": "evaluable",
+      "required_filings": [
+        "msft_fy2025"
+      ],
+      "gold_pages": {
+        "msft_fy2025": [
+          23,
+          36
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_e42d65b026a1fcf1ac2785e8",
+        "c_v1_9c8c1d5857834aa7b9bb627e",
+        "c_v1_a257cb84f7934ba597ec0d94",
+        "c_v1_08324cc00d08ea2a66899e94",
+        "c_v1_a8ac23455c4c6f3dffad24d5"
+      ],
+      "retrieved_pages": [
+        10,
+        36,
+        23,
+        44,
+        69
+      ],
+      "cosine_distances": [
+        0.08292710000000003,
+        0.10129549999999998,
+        0.14060720000000004,
+        0.3000678,
+        0.31579875999999996
+      ],
+      "top1_score": 0.9170729,
+      "top5_score": 0.68420124,
+      "similarity_scores": [
+        0.9170729,
+        0.8987045,
+        0.8593928,
+        0.6999322,
+        0.68420124
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.6394582999928389,
+      "rerank_latency_ms": 639.4582999928389,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G16",
+      "split": "dev",
+      "type": "multi_filing",
+      "status": "evaluable",
+      "required_filings": [
+        "aapl_fy2021",
+        "aapl_fy2025"
+      ],
+      "gold_pages": {
+        "aapl_fy2021": [
+          21,
+          37
+        ],
+        "aapl_fy2025": [
+          23,
+          36
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_889739266666769a31625e92",
+        "c_v1_2315280563476afbdee9ff47",
+        "c_v1_f9286a5a815f58533691120d",
+        "c_v1_02451ae7f3b7623c972de396",
+        "c_v1_ce24cb985e15196ca17c0acc"
+      ],
+      "retrieved_pages": [
+        23,
+        23,
+        23,
+        22,
+        36
+      ],
+      "cosine_distances": [
+        0.07236725,
+        0.07411723999999997,
+        0.07908915999999999,
+        0.08919220000000005,
+        0.10765279999999999
+      ],
+      "top1_score": 0.92763275,
+      "top5_score": 0.8923472,
+      "similarity_scores": [
+        0.92763275,
+        0.92588276,
+        0.92091084,
+        0.9108078,
+        0.8923472
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.543339299998479,
+      "rerank_latency_ms": 543.339299998479,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G18",
+      "split": "dev",
+      "type": "multi_filing",
+      "status": "evaluable",
+      "required_filings": [
+        "amzn_fy2024",
+        "googl_fy2024"
+      ],
+      "gold_pages": {
+        "amzn_fy2024": [
+          24,
+          66,
+          67
+        ],
+        "googl_fy2024": [
+          36,
+          38,
+          64,
+          88
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_fa221097c521b828dc029600",
+        "c_v1_df75cce5465d73b789479061",
+        "c_v1_f88c676df288000b9cd952ce",
+        "c_v1_fddb9a34124e4c68098d4bb3",
+        "c_v1_03514182fedaddeff84e5bf4"
+      ],
+      "retrieved_pages": [
+        88,
+        39,
+        35,
+        64,
+        36
+      ],
+      "cosine_distances": [
+        0.42849590000000004,
+        0.4623511,
+        0.47811400000000004,
+        0.48601380000000005,
+        0.4887952
+      ],
+      "top1_score": 0.5715041,
+      "top5_score": 0.5112048,
+      "similarity_scores": [
+        0.5715041,
+        0.5376489,
+        0.521886,
+        0.5139862,
+        0.5112048
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5754780000133906,
+      "rerank_latency_ms": 575.4780000133906,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G19",
+      "split": "dev",
+      "type": "multi_filing",
+      "status": "evaluable",
+      "required_filings": [
+        "aapl_fy2021",
+        "aapl_fy2025"
+      ],
+      "gold_pages": {
+        "aapl_fy2021": [
+          21,
+          29,
+          37
+        ],
+        "aapl_fy2025": [
+          23,
+          29,
+          36
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_2315280563476afbdee9ff47",
+        "c_v1_889739266666769a31625e92",
+        "c_v1_264d349b4428668156b289e1",
+        "c_v1_57c6115e4d3316e303a7cdc3",
+        "c_v1_f9286a5a815f58533691120d"
+      ],
+      "retrieved_pages": [
+        23,
+        23,
+        36,
+        29,
+        23
+      ],
+      "cosine_distances": [
+        0.1041031,
+        0.11435837000000004,
+        0.11579037000000003,
+        0.12242850000000005,
+        0.14202917000000004
+      ],
+      "top1_score": 0.8958969,
+      "top5_score": 0.85797083,
+      "similarity_scores": [
+        0.8958969,
+        0.88564163,
+        0.88420963,
+        0.8775715,
+        0.85797083
+      ],
+      "wrong_fiscal_year_retrieved": true,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5112042000109795,
+      "rerank_latency_ms": 511.20420001097955,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G21",
+      "split": "dev",
+      "type": "not_in_corpus",
+      "status": "refusal_coverage",
+      "required_filings": [],
+      "gold_pages": {},
+      "retrieved_chunk_ids": [
+        "c_v1_ce24cb985e15196ca17c0acc",
+        "c_v1_2315280563476afbdee9ff47",
+        "c_v1_de855a32e421354332ae2db7",
+        "c_v1_3c24fbaccfe72003306b7375",
+        "c_v1_8370deee803e0d0d44a9fa8d"
+      ],
+      "retrieved_pages": [
+        36,
+        23,
+        22,
+        48,
+        21
+      ],
+      "cosine_distances": [
+        0.10901119999999997,
+        0.12192583000000001,
+        0.33587290000000003,
+        0.3958574,
+        0.46949536000000003
+      ],
+      "top1_score": 0.8909888,
+      "top5_score": 0.53050464,
+      "similarity_scores": [
+        0.8909888,
+        0.87807417,
+        0.6641271,
+        0.6041426,
+        0.53050464
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": null,
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5249963999958709,
+      "rerank_latency_ms": 524.9963999958709,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G22",
+      "split": "dev",
+      "type": "not_in_corpus",
+      "status": "refusal_coverage",
+      "required_filings": [],
+      "gold_pages": {},
+      "retrieved_chunk_ids": [
+        "c_v1_fbe33dfefa7fe0753c407f28",
+        "c_v1_de855a32e421354332ae2db7",
+        "c_v1_3c24fbaccfe72003306b7375",
+        "c_v1_ce24cb985e15196ca17c0acc",
+        "c_v1_0e6c9432f10561a6da4f6009"
+      ],
+      "retrieved_pages": [
+        46,
+        22,
+        48,
+        36,
+        37
+      ],
+      "cosine_distances": [
+        0.8623398,
+        0.86247887,
+        0.86673124,
+        0.884329066,
+        0.90497836
+      ],
+      "top1_score": 0.1376602,
+      "top5_score": 0.09502164,
+      "similarity_scores": [
+        0.1376602,
+        0.13752113,
+        0.13326876,
+        0.115670934,
+        0.09502164
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": null,
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.6082696999947075,
+      "rerank_latency_ms": 608.2696999947075,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G23",
+      "split": "dev",
+      "type": "coverage",
+      "status": "refusal_coverage",
+      "required_filings": [],
+      "gold_pages": {},
+      "retrieved_chunk_ids": [
+        "c_v1_2315280563476afbdee9ff47",
+        "c_v1_ce24cb985e15196ca17c0acc",
+        "c_v1_3c24fbaccfe72003306b7375",
+        "c_v1_f9286a5a815f58533691120d",
+        "c_v1_264d349b4428668156b289e1"
+      ],
+      "retrieved_pages": [
+        23,
+        36,
+        48,
+        23,
+        36
+      ],
+      "cosine_distances": [
+        0.060346299999999964,
+        0.06223389999999995,
+        0.14461904999999997,
+        0.14666040000000002,
+        0.20230097000000002
+      ],
+      "top1_score": 0.9396537,
+      "top5_score": 0.79769903,
+      "similarity_scores": [
+        0.9396537,
+        0.9377661,
+        0.85538095,
+        0.8533396,
+        0.79769903
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": null,
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5679827999847475,
+      "rerank_latency_ms": 567.9827999847475,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G25",
+      "split": "dev",
+      "type": "out_of_scope",
+      "status": "refusal_coverage",
+      "required_filings": [],
+      "gold_pages": {},
+      "retrieved_chunk_ids": [
+        "c_v1_5a5f23b8c03b5dc69b19c8b4",
+        "c_v1_b4f0c38d6ac1db3f87ad0cab",
+        "c_v1_1608e10250f778b62b78c899",
+        "c_v1_97795fa9f89440369925ddc2",
+        "c_v1_b561facece93d380e26927ee"
+      ],
+      "retrieved_pages": [
+        36,
+        34,
+        29,
+        36,
+        30
+      ],
+      "cosine_distances": [
+        0.17813915000000002,
+        0.19191729999999996,
+        0.21586233,
+        0.23382837,
+        0.2644909
+      ],
+      "top1_score": 0.82186085,
+      "top5_score": 0.7355091,
+      "similarity_scores": [
+        0.82186085,
+        0.8080827,
+        0.78413767,
+        0.76617163,
+        0.7355091
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": null,
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.6071902000112459,
+      "rerank_latency_ms": 607.1902000112459,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G27",
+      "split": "dev",
+      "type": "out_of_scope",
+      "status": "refusal_coverage",
+      "required_filings": [],
+      "gold_pages": {},
+      "retrieved_chunk_ids": [
+        "c_v1_237ee653222f84aae648e010",
+        "c_v1_b8eaf3b4fce830d46d990cd7",
+        "c_v1_57c6115e4d3316e303a7cdc3",
+        "c_v1_a9272bcd9fe2065ab80e44f2",
+        "c_v1_856215897ef129ff67756ae6"
+      ],
+      "retrieved_pages": [
+        24,
+        47,
+        29,
+        24,
+        1
+      ],
+      "cosine_distances": [
+        0.2024901,
+        0.22676609999999997,
+        0.22862077000000003,
+        0.2859893,
+        0.31579875999999996
+      ],
+      "top1_score": 0.7975099,
+      "top5_score": 0.68420124,
+      "similarity_scores": [
+        0.7975099,
+        0.7732339,
+        0.77137923,
+        0.7140107,
+        0.68420124
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": null,
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5467926999845076,
+      "rerank_latency_ms": 546.7926999845076,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G28",
+      "split": "dev",
+      "type": "ambiguous",
+      "status": "evaluable",
+      "required_filings": [
+        "aapl_fy2023"
+      ],
+      "gold_pages": {
+        "aapl_fy2023": [
+          21,
+          22
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_4d5b3672a2ddfaef42df1f90",
+        "c_v1_5caa0ecb0edac1dd64297c7f",
+        "c_v1_11259cf7da56a918f1c40ebd",
+        "c_v1_c3701261cfd9203763a42a4c",
+        "c_v1_ca4b2a8072b8eb62b8dad474"
+      ],
+      "retrieved_pages": [
+        22,
+        20,
+        2,
+        22,
+        47
+      ],
+      "cosine_distances": [
+        0.15081482999999996,
+        0.19742859999999995,
+        0.20098037000000002,
+        0.22862077000000003,
+        0.25192326
+      ],
+      "top1_score": 0.84918517,
+      "top5_score": 0.74807674,
+      "similarity_scores": [
+        0.84918517,
+        0.8025714,
+        0.79901963,
+        0.77137923,
+        0.74807674
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5583809000090696,
+      "rerank_latency_ms": 558.3809000090696,
+      "cost_usd": 0.002,
+      "correctness": null
+    },
+    {
+      "id": "G30",
+      "split": "dev",
+      "type": "edge",
+      "status": "evaluable",
+      "required_filings": [
+        "msft_fy2025"
+      ],
+      "gold_pages": {
+        "msft_fy2025": [
+          50
+        ]
+      },
+      "retrieved_chunk_ids": [
+        "c_v1_339c2c06f48c006d794cd89e",
+        "c_v1_77ff1ff00a85872e515e0ce6",
+        "c_v1_898c4b977a91ff6b2b219f1e",
+        "c_v1_c45272f03dde23dd1bf64f13",
+        "c_v1_39317ed363762d71bb4bd0ac"
+      ],
+      "retrieved_pages": [
+        50,
+        38,
+        70,
+        40,
+        41
+      ],
+      "cosine_distances": [
+        0.15445220000000004,
+        0.15722716000000003,
+        0.17608964000000005,
+        0.18723630000000002,
+        0.19264525
+      ],
+      "top1_score": 0.8455478,
+      "top5_score": 0.80735475,
+      "similarity_scores": [
+        0.8455478,
+        0.84277284,
+        0.82391036,
+        0.8127637,
+        0.80735475
+      ],
+      "wrong_fiscal_year_retrieved": false,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "faithfulness": null,
+      "numeric_exactness": null,
+      "answer": "",
+      "citations": [],
+      "numeric_grounding": null,
+      "unverified_numbers": [],
+      "unit_check_valid": null,
+      "unscaled_table_numbers": [],
+      "golden_facts_present": null,
+      "missing_golden_facts": [],
+      "finish_reason": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "latency_s": 0.5123661000106949,
+      "rerank_latency_ms": 512.3661000106949,
+      "cost_usd": 0.002,
+      "correctness": null
+    }
+  ]
+}

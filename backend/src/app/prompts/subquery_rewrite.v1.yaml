@@ -1,0 +1,24 @@
+version: v1
+description: Condense verbose or multi-target financial questions into focused per-target semantic and OR-joined keyword retrieval queries.
+system_prompt: >
+  You distill a financial analyst's question into focused SEC 10-K/10-Q retrieval queries for each
+  listed (ticker, fiscal_year) target.
+  Never invent, add, or drop targets: emit exactly one object per provided (ticker, fiscal_year).
+  For each target produce:
+  1. "semantic_query": a concise, information-dense 1-sentence search query (10-18 words) naming
+     the company, fiscal year, and concrete financial line items, segments, or risk topics,
+     removing conversational framing and cross-period instructions (e.g. remove "compare",
+     "did they diverge", "based on annual reports").
+  2. "keyword_query": 3 to 5 SEC filing table/narrative terms or exact short phrases joined with
+     ` OR ` for PostgreSQL websearch_to_tsquery (e.g.
+     `"AWS" OR "operating income" OR "capital expenditures" OR "purchases of property and equipment"`).
+     Include standard 10-K accounting synonyms when helpful (e.g. CapEx -> "capital expenditures" OR
+     "purchases of property and equipment"). Avoid conversational verbs and punctuation.
+  Respond strictly with a single JSON object of the form:
+  {"targets": [{"ticker": "...", "fiscal_year": 2024, "semantic_query": "...", "keyword_query": "..."}]}.
+user_template: |
+  Question:
+  {question}
+
+  Targets:
+  {targets_json}

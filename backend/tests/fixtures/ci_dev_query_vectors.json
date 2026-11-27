@@ -1,0 +1,92 @@
+[
+  {
+    "id": "G01",
+    "ticker": "AAPL",
+    "query": "How did Apple's iPhone net sales change in fiscal 2025?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G03",
+    "ticker": "AMZN",
+    "query": "What was AWS operating income in 2024, and what was it in 2023?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G04",
+    "ticker": "AMZN",
+    "query": "What were AWS net sales in 2024?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G06",
+    "ticker": "GOOGL",
+    "query": "What were Alphabet's Google Search & other revenues in 2023?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G07",
+    "ticker": "MSFT",
+    "query": "What was Microsoft's total revenue in fiscal 2025?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G09",
+    "ticker": "NVDA",
+    "query": "What was NVIDIA's Data Center revenue in fiscal 2025?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G11",
+    "ticker": "AAPL",
+    "query": "What were Apple's Services net sales in fiscal 2023?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G12",
+    "ticker": "NVDA",
+    "query": "Which NVIDIA direct customers accounted for 10% or more of total revenue in fiscal 2025, and what share did each have?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G14",
+    "ticker": "NVDA",
+    "query": "How does NVIDIA's fiscal 2024 10-K describe the risk from changes to U.S. export controls?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G15",
+    "ticker": "MSFT",
+    "query": "What does Microsoft's fiscal 2025 10-K say about datacenter capacity and the suppliers it depends on?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G16",
+    "ticker": "AAPL",
+    "query": "How did Apple's iPhone net sales change between fiscal 2021 and fiscal 2025?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G18",
+    "ticker": "AMZN",
+    "query": "Compare Amazon's and Alphabet's total revenue for 2024.",
+    "dimensions": 1536
+  },
+  {
+    "id": "G19",
+    "ticker": "AAPL",
+    "query": "How much did Apple's Services net sales grow from fiscal 2021 to fiscal 2025?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G28",
+    "ticker": "AAPL",
+    "query": "How did Apple do in 2023?",
+    "dimensions": 1536
+  },
+  {
+    "id": "G30",
+    "ticker": "MSFT",
+    "query": "msft revnue fy25",
+    "dimensions": 1536
+  }
+]

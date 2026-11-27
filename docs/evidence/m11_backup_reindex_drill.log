@@ -1,0 +1,6 @@
+M11 #14 Local Docker Postgres Backup/Restore & Side-by-Side Re-Index Drill (2026-11-27 11:37:14Z)
+Target: container=footnote-test-postgres, host=localhost:5433/footnote_test (Supabase untouched; OpenAI spend=$0.00)
+Seeded synthetic corpus (3.111s): {'seeded_filings': 25, 'seeded_chunks': 6600, 'relation_sizes_mb': {'chunks_technology': 41.39, 'chunks_communication_services': 13.4, 'chunks_consumer_cyclical': 10.7, 'chunks_default': 2.8, 'filings': 0.05}, 'total_db_mb': 77.27}
+Side-by-side re-index (HNSW + GIN build -> atomic DDL swap): {'before': {'filings': 25, 'chunks': 6600, 'partition_indexes_bytes': 11608064}, 'after': {'filings': 25, 'chunks': 6600, 'partition_indexes_bytes': 23347200}, 'hnsw_build_s': 0.398, 'gin_build_s': 0.021, 'total_build_s': 0.419, 'atomic_swap_ms': 6.46, 'side_by_side_vec_hits': 3, 'post_swap_fts_hits': 3}
+Backup & restore (pg_dump -Fc -> pg_restore --exit-on-error -> verification): {'dump_s': 0.209, 'dump_bytes': 228152, 'dump_mb': 0.22, 'restore_s': 1.352, 'restored_filings': 25, 'restored_chunks': 6600, 'role_count': 2, 'restored_vec_hits': 3}
+Modeled full re-embed cost if changing embedding model (@ $0.02/1M text-embedding-3-small): {'filings': 25, 'chunks_target': 6600, 'tokens_mixed_target': 1659504, 'cost_mixed_target_list_usd': 0.0332, 'tokens_full_10k': 1657241, 'cost_full_10k_list_usd': 0.0331}

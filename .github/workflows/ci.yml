@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Python 3.13)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run Ruff linter
+        run: uv run ruff check .
+
+      - name: Run Pyright type checker
+        run: uv run pyright
+
+      - name: Run unit tests
+        run: uv run pytest -m "not integration"
+
+      - name: Tier 1 CI Verification & Step Summary
+        run: uv run python scripts/ci_tier1_summary.py
+
+      - name: Run M8 Offline Eval Gate & Dataset Suite
+        run: >-
+          uv run pytest
+          tests/unit/test_ci_validator_replay.py
+          tests/unit/test_m4_eval_and_judge.py
+          tests/unit/test_m7_fallback_and_telemetry.py
+          tests/unit/test_safety_eval_and_egress.py
+          -v
+
+  backend-integration:
+    name: Backend Integration (pgvector 0.8.2)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg16
+        env:
+          POSTGRES_USER: footnote_test
+          POSTGRES_PASSWORD: footnote_test_password
+          POSTGRES_DB: footnote_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Create auth schema stub
+        env:
+          TEST_DB_URL: postgresql://footnote_test:footnote_test_password@localhost:5432/footnote_test
+        run: |
+          uv run python -c "
+          import psycopg2
+          import os
+          url = os.environ['TEST_DB_URL'].replace('postgresql+psycopg2://', 'postgresql://')
+          conn = psycopg2.connect(url)
+          conn.autocommit = True
+          with conn.cursor() as cur:
+              cur.execute('CREATE SCHEMA IF NOT EXISTS auth;')
+              cur.execute('CREATE TABLE IF NOT EXISTS auth.users (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), email TEXT UNIQUE, created_at TIMESTAMPTZ DEFAULT now());')
+          conn.close()
+          print('auth.users stub ready on clean test DB.')
+          "
+
+      - name: Run Alembic migration on clean DB
+        env:
+          ALEMBIC_DATABASE_URL: postgresql+psycopg2://footnote_test:footnote_test_password@localhost:5432/footnote_test
+        run: uv run alembic upgrade head
+
+      - name: Run Integration Tests
+        env:
+          DATABASE_URL: postgresql://footnote_test:footnote_test_password@localhost:5432/footnote_test
+          TEST_DATABASE_URL: postgresql://footnote_test:footnote_test_password@localhost:5432/footnote_test
+        run: |
+          set -o pipefail
+          uv run pytest -m integration -v -s --tb=short 2>&1 | tee pytest_output.txt || {
+            EXIT_CODE=$?
+            echo "### Pytest Failure Output" >> $GITHUB_STEP_SUMMARY
+            cat pytest_output.txt >> $GITHUB_STEP_SUMMARY
+            grep -E "E   |Error:|AssertionError|FAILED" pytest_output.txt | head -n 10 | while IFS= read -r line; do
+              echo "::error title=Pytest Failure::$line"
+            done
+            exit $EXIT_CODE
+          }
+          echo "### Pytest Integration Output" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat pytest_output.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+  frontend:
+    name: Frontend (Node 22, pnpm)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check TypeScript types
+        run: pnpm tsc --noEmit
+
+      - name: Run ESLint
+        run: pnpm lint
+
+      - name: Run Vitest unit tests
+        run: pnpm test
+
+      - name: Build production bundle
+        run: pnpm build

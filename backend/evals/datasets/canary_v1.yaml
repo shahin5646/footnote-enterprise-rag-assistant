@@ -1,0 +1,262 @@
+dataset: footnote-canary
+version: v1.0
+description: 32 verified question-to-passage canary pairs across AAPL, AMZN, GOOGL, MSFT, NVDA (no held-out items; §12a).
+tolerance: 0.05  # provisional, set from N local runs; tighten after first live runs
+k: 5
+pairs:
+  - id: CN01
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 23
+    acceptable_pages: [23, 36]
+    question: How did Apple's iPhone net sales change in fiscal 2025?
+    keywords_query: iPhone net sales 209,586 201,183
+  - id: CN02
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 22
+    acceptable_pages: [22]
+    question: What were Apple's Americas net sales in fiscal 2025?
+    keywords_query: Americas net sales 178,353 167,045
+  - id: CN03
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 24
+    acceptable_pages: [24]
+    question: What was Apple's research and development expense in fiscal 2025?
+    keywords_query: Research development 34,550 31,370
+  - id: CN04
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 24
+    acceptable_pages: [24]
+    question: What were Apple's Products and Services gross margin dollars in fiscal 2025?
+    keywords_query: Gross margin Products Services 112,887 82,314
+  - id: CN05
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 24
+    acceptable_pages: [24]
+    question: What was Apple's Services gross margin percentage in fiscal 2025?
+    keywords_query: Gross margin percentage Products 36.8% Services 75.4%
+  - id: CN06
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 25
+    acceptable_pages: [25]
+    question: What was Apple's provision for income taxes and effective tax rate in fiscal 2025?
+    keywords_query: Provision income taxes 20,719 Effective tax rate 15.6%
+  - id: CN07
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 29
+    acceptable_pages: [29]
+    question: What were Apple's total Products net sales in fiscal 2025?
+    keywords_query: Products net sales 307,003 294,866
+  - id: CN08
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 30
+    acceptable_pages: [30]
+    question: What was Apple's net income in fiscal 2025?
+    keywords_query: Net income 112,010 93,736
+  - id: CN09
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 23
+    acceptable_pages: [23]
+    question: What were Apple's Services net sales in fiscal 2025 compared with fiscal 2021?
+    keywords_query: Services net sales 109,158
+  - id: CN10
+    ticker: AAPL
+    filing: aapl_fy2021
+    accession: '0000320193-21-000105'
+    primary_page: 21
+    acceptable_pages: [21, 37]
+    question: What were Apple's iPhone net sales in fiscal 2021?
+    keywords_query: iPhone 191,973 137,781
+  - id: CN11
+    ticker: AAPL
+    filing: aapl_fy2023
+    accession: '0000320193-23-000106'
+    primary_page: 22
+    acceptable_pages: [22]
+    question: What were Apple's Services net sales in fiscal 2023?
+    keywords_query: Services 85,200 78,129
+  - id: CN12
+    ticker: AAPL
+    filing: aapl_fy2023
+    accession: '0000320193-23-000106'
+    primary_page: 22
+    acceptable_pages: [21, 22]
+    question: What were Apple's total net sales in fiscal 2023?
+    keywords_query: iPhone Mac iPad Wearables Services 383,285
+  - id: CN13
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 27
+    acceptable_pages: [27, 66]
+    question: What was AWS operating income in 2024 and 2023?
+    keywords_query: AWS operating income 39,834 24,631
+  - id: CN14
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 24
+    acceptable_pages: [24, 66, 67]
+    question: What were AWS net sales in 2024?
+    keywords_query: AWS net sales 107,556 90,757
+  - id: CN15
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 24
+    acceptable_pages: [24]
+    question: What were Amazon's North America and International net sales in 2024?
+    keywords_query: North America 387,497 International 142,906
+  - id: CN16
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 24
+    acceptable_pages: [24, 66, 67]
+    question: What were Amazon's consolidated total net sales in 2024?
+    keywords_query: Consolidated net sales 637,959
+  - id: CN17
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 22
+    acceptable_pages: [22]
+    question: What was Amazon's operating cash flow in 2024?
+    keywords_query: Operating activities 115,877 84,946
+  - id: CN18
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 25
+    acceptable_pages: [25]
+    question: What were Amazon's Cost of sales and Fulfillment expenses in 2024?
+    keywords_query: Cost of sales 326,288 Fulfillment 98,505
+  - id: CN19
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 27
+    acceptable_pages: [27]
+    question: What was Amazon's North America operating income in 2024?
+    keywords_query: Operating Income North America 24,967 14,877
+  - id: CN20
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 67
+    acceptable_pages: [67, 68]
+    question: What were Amazon's Online stores net sales in 2024?
+    keywords_query: Online stores 247,029 231,872
+  - id: CN21
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 68
+    acceptable_pages: [68]
+    question: What were Amazon's North America segment assets in 2024?
+    keywords_query: North America 210,120 196,029
+  - id: CN22
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 69
+    acceptable_pages: [69]
+    question: What was Amazon's property and equipment depreciation and amortization expense in 2024?
+    keywords_query: Consolidated 14,285
+  - id: CN23
+    ticker: GOOGL
+    filing: googl_fy2023
+    accession: '0001652044-24-000022'
+    primary_page: 35
+    acceptable_pages: [35, 63]
+    question: What were Alphabet's Google Search & other revenues in 2023?
+    keywords_query: Google Search 175,033 162,450
+  - id: CN24
+    ticker: GOOGL
+    filing: googl_fy2024
+    accession: '0001652044-25-000014'
+    primary_page: 36
+    acceptable_pages: [36, 38, 64, 88]
+    question: What were Alphabet's total revenues in 2024?
+    keywords_query: Total revenues 350,018
+  - id: CN25
+    ticker: MSFT
+    filing: msft_fy2025
+    accession: '0000950170-25-100235'
+    primary_page: 50
+    acceptable_pages: [50]
+    question: What were Microsoft's fiscal 2025 and fiscal 2024 total revenues on page 50?
+    keywords_query: Total revenue 281,724 245,122
+  - id: CN26
+    ticker: MSFT
+    filing: msft_fy2025
+    accession: '0000950170-25-100235'
+    primary_page: 23
+    acceptable_pages: [23]
+    question: What does Microsoft's fiscal 2025 10-K say about datacenter component suppliers?
+    keywords_query: limited suppliers AI capacity
+  - id: CN27
+    ticker: MSFT
+    filing: msft_fy2022
+    accession: '0001564590-22-026876'
+    primary_page: 43
+    acceptable_pages: [43, 44]
+    question: What was Microsoft's operating income in fiscal 2022 and fiscal 2021?
+    keywords_query: Operating income 83,383 69,916
+  - id: CN28
+    ticker: NVDA
+    filing: nvda_fy2025
+    accession: '0001045810-25-000023'
+    primary_page: 80
+    acceptable_pages: [80]
+    question: What was NVIDIA's Data Center revenue in fiscal 2025 and fiscal 2024?
+    keywords_query: Data Center 115,186 47,525
+  - id: CN29
+    ticker: NVDA
+    filing: nvda_fy2025
+    accession: '0001045810-25-000023'
+    primary_page: 41
+    acceptable_pages: [41, 80]
+    question: Which NVIDIA direct customers accounted for 10% or more of fiscal 2025 revenue?
+    keywords_query: Direct Customer A Direct Customer B 12% 11%
+  - id: CN30
+    ticker: NVDA
+    filing: nvda_fy2024
+    accession: '0001045810-24-000029'
+    primary_page: 10
+    acceptable_pages: [10]
+    question: How does NVIDIA's fiscal 2024 10-K describe U.S. export control risks?
+    keywords_query: export controls China Middle East
+  - id: CN31
+    ticker: AAPL
+    filing: aapl_fy2025
+    accession: '0000320193-25-000079'
+    primary_page: 22
+    acceptable_pages: [22]
+    question: What did Apple disclose about new U.S. Tariffs in 2025?
+    keywords_query: Tariffs Other Measures 2025
+  - id: CN32
+    ticker: AMZN
+    filing: amzn_fy2024
+    accession: '0001018724-25-000004'
+    primary_page: 68
+    acceptable_pages: [68]
+    question: What were Amazon's International segment assets in 2024?
+    keywords_query: International segment assets 2024

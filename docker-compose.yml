@@ -1,0 +1,28 @@
+services:
+  test-db:
+    image: pgvector/pgvector:pg16
+    container_name: footnote-test-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: footnote_test
+      POSTGRES_PASSWORD: footnote_test_password
+      POSTGRES_DB: footnote_test
+    volumes:
+      - test-db-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: footnote-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  test-db-data:

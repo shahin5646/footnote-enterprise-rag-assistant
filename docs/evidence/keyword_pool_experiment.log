@@ -1,0 +1,75 @@
+====================================================================================================
+G18 CANDIDATE POOL AUDIT & OPTION (A) KEYWORD EXPERIMENT ($0.00 SPEND)
+====================================================================================================
+
+PART 1: G18 VECTOR TOP-20 CANDIDATE POOL
+Question G18: "Compare Amazon's and Alphabet's total revenue for 2024."
+
+Target tickers allowed by scope: {'AMZN', 'GOOGL'}
+Gold evidence requirements:
+  - Ticker AMZN: filing=amzn_fy2024, accession=0001018724-25-000004, pages=24/[24, 66, 67]
+  - Ticker GOOGL: filing=googl_fy2024, accession=0001652044-25-000014, pages=36/[36, 38, 64, 88]
+
+Rank  | Accession                 | Ticker   | FY     | Page   | Chunk ID                       | Cosine Dist 
+----------------------------------------------------------------------------------------------------
+1     | 0001652044-25-000014      | GOOGL    | 2024   | 35     | c_v1_f88c676df288000b9cd952ce  | 0.382140    
+2     | 0001652044-25-000014      | GOOGL    | 2024   | 39     | c_v1_df75cce5465d73b789479061  | 0.385036    
+3     | 0001652044-24-000022      | GOOGL    | 2023   | 86     | c_v1_d8c0e12d5f82e18a4e067b27  | 0.385179    
+4     | 0001652044-25-000014      | GOOGL    | 2024   | 36     | c_v1_03514182fedaddeff84e5bf4  | 0.394597    
+5     | 0001652044-26-000018      | GOOGL    | 2025   | 36     | c_v1_f0d8bb42173c4f109253c2e0  | 0.394716    
+6     | 0001652044-25-000014      | GOOGL    | 2024   | 64     | c_v1_904a8c1586fe40ab03253674  | 0.396459    
+7     | 0001652044-24-000022      | GOOGL    | 2023   | 63     | c_v1_4ea65e606138cd2a3cbd8980  | 0.397356    
+8     | 0001652044-25-000014      | GOOGL    | 2024   | 64     | c_v1_fddb9a34124e4c68098d4bb3  | 0.397590    
+9     | 0001652044-26-000018      | GOOGL    | 2025   | 87     | c_v1_bf1af9597c9669b72abd3af8  | 0.397866    
+10    | 0001652044-24-000022      | GOOGL    | 2023   | 39     | c_v1_f30ebeca81653c6270cc5229  | 0.398251    
+11    | 0001652044-25-000014      | GOOGL    | 2024   | 88     | c_v1_fa221097c521b828dc029600  | 0.399372    
+12    | 0001652044-26-000018      | GOOGL    | 2025   | 60     | c_v1_3fc85cad0a84ec8d4435c727  | 0.401109    
+13    | 0001652044-25-000014      | GOOGL    | 2024   | 36     | c_v1_443cd733dda64764b49fdf04  | 0.404551    
+14    | 0001652044-24-000022      | GOOGL    | 2023   | 63     | c_v1_161e4baeb31552de116b93b3  | 0.405460    
+15    | 0001652044-26-000018      | GOOGL    | 2025   | 28     | c_v1_d98dd4424ac52dc4364a3a36  | 0.407160    
+16    | 0001652044-25-000014      | GOOGL    | 2024   | 30     | c_v1_8e67457c57044f510322ac07  | 0.407239    
+17    | 0001652044-25-000014      | GOOGL    | 2024   | 53     | c_v1_4243aa80a513adbc67f0192d  | 0.407697    
+18    | 0001652044-26-000018      | GOOGL    | 2025   | 33     | c_v1_1fc3ba51e010cde113499112  | 0.407819    
+19    | 0001652044-23-000016      | GOOGL    | 2022   | 83     | c_v1_6aa5056dc576b4ff94ab9589  | 0.409530    
+20    | 0001652044-23-000016      | GOOGL    | 2022   | 38     | c_v1_960028f018fd2e2013af13ba  | 0.411516    
+
+Vector Top-20 Pool Ticker Breakdown: {'GOOGL': 20}
+RESULT: AMZN is 0/20 in the vector top-20 pool. Alphabet completely monopolizes the vector candidates.
+
+====================================================================================================
+PART 2: OFFLINE BM25 CANDIDATE POOL EVALUATION (OPTION A - $0.00 SPEND)
+====================================================================================================
+Loading all production chunks from database...
+Loaded 6591 chunks from production database.
+BM25 index initialized successfully over 6,591 documents.
+Evaluating candidate pool recall across 15 evaluable dev questions...
+
+ID    | Vec@10  | Vec@20  | BM25@10  | BM25@20  | Union@30  | G18 AMZN in BM25?
+--------------------------------------------------------------------------------
+G01   | 1       | 1       | 1        | 1        | 1         | 
+G03   | 1       | 1       | 1        | 1        | 1         | 
+G04   | 1       | 1       | 1        | 1        | 1         | 
+G06   | 1       | 1       | 1        | 1        | 1         | 
+G07   | 1       | 1       | 0        | 0        | 1         | 
+G09   | 1       | 1       | 0        | 0        | 1         | 
+G11   | 1       | 1       | 1        | 1        | 1         | 
+G12   | 1       | 1       | 1        | 1        | 1         | 
+G14   | 0       | 1       | 1        | 1        | 1         | 
+G15   | 1       | 1       | 1        | 1        | 1         | 
+G16   | 1       | 1       | 0        | 0        | 1         | 
+G18   | 0       | 0       | 0        | 0        | 0         | NO
+G19   | 1       | 1       | 0        | 1        | 1         | 
+G28   | 1       | 1       | 0        | 0        | 1         | 
+G30   | 1       | 1       | 0        | 0        | 1         | 
+--------------------------------------------------------------------------------
+Vector Candidate Pool Recall@10:  13/15 (86.7%)
+Vector Candidate Pool Recall@20:  14/15 (93.3%)
+BM25 Candidate Pool Recall@10:    8/15 (53.3%)
+BM25 Candidate Pool Recall@20:    9/15 (60.0%)
+Union (Vec20 + BM10) Pool Recall: 14/15 (93.3%)
+
+====================================================================================================
+ADOPTION DECISION RULE EVALUATION (OPTION A)
+====================================================================================================
+Decision Rule: Adopt for downstream testing only if it adds >= 1 gold chunk that the vector pool lacks without exceeding 30 pool documents; otherwise do not adopt.
+VERDICT: DO NOT ADOPT. Union pool did not add any gold chunks missing from vector pool (14/15 vs 14/15).

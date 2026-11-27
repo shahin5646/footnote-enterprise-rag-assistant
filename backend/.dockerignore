@@ -1,0 +1,20 @@
+# Secrets and local environment files
+.env
+.env.*
+
+# Virtual environments and Python caches
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Tests and evaluation outputs
+tests/
+evals/results/
+
+# Version control
+.git/
