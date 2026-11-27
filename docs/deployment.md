@@ -46,3 +46,19 @@ All `sync: false` environment variables in [`render.yaml`](../render.yaml) must 
 - **`footnote-worker`:** `DATABASE_URL`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `EDGAR_USER_AGENT`
 - **`footnote-discovery`:** `DATABASE_URL`, `EDGAR_USER_AGENT`
 - **`footnote-web`:** `VITE_API_BASE_URL` *(deployed `footnote-api` URL)*, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+
+---
+
+## 5. Free Demo (`render.free.yaml`)
+
+[`render.free.yaml`](../render.free.yaml) deploys only `footnote-api` (`plan: free`) and `footnote-web` (static site), with no background worker or discovery cron and no `preDeployCommand` (Render Free web services do not support `preDeployCommand`, so run `uv run alembic upgrade head` manually before deploying).
+
+Operational limits of the free demo setup:
+
+- **15-minute idle spin-down:** Render Free web services spin down after 15 minutes of inactivity; the first request after idle takes about a minute while the container cold-starts.
+- **Free Key Value / Redis volatility:** Free Key Value loses all cached/rate-limit data on restart. When `REDIS_URL=""` is used without Key Value, Tier 1 exact cache and Tier 2b evidence cache degrade to misses, while Tier 2 semantic cache (`pgvector` in Postgres) and in-process concurrency guard continue working.
+- **Supabase inactivity pause:** Free-tier Supabase projects pause after inactivity and must be resumed before Postgres/Auth requests succeed.
+- **Daily spend cap resets on restart:** Without persistent Redis, `DailySpendLimiter` (`DAILY_SPEND_CAP_USD`) falls back to in-memory `self._daily_usd` and resets to `$0.00` on every spin-down or restart (and free Key Value also loses counters on restart).
+- **Balance floor / in-process spend guards without Redis:** There is no in-app prepaid-balance floor check in code. Without Redis, both `DailySpendLimiter` (`backend/src/app/resilience/rate_limit.py`) and Cohere `SPEND_CEILING_USD` (`backend/src/app/retrieval/rerank.py`) track spend only in process memory and reset on every restart.
+- **Real cost limits:** Your prepaid provider API balances (OpenAI / Cohere) plus invite-only sign-in (`ALLOWED_EMAIL_DOMAINS` and provisioned `profiles` rows in `backend/src/app/auth/service.py`) are the actual cost controls.
+- **Billing verification:** Render account requirements vary by workspace and resource type (card verification may still be required depending on account status).

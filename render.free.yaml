@@ -1,0 +1,90 @@
+# Render Blueprint for Free Demo Deployment
+# - Free web service for footnote-api (15-min idle spin-down; ~1 min cold start)
+# - Free static site SPA for footnote-web
+# - No preDeployCommand (unsupported on Render Free plan; run migrations manually)
+# - No worker or discovery cron (use pre-ingested filings in Supabase)
+# - Redis / Key Value is optional: REDIS_URL="" uses in-memory fallback (resets on restart).
+#   To enable optional Free Key Value, uncomment footnote-redis below and replace REDIS_URL with fromService.
+
+services:
+  - type: web
+    name: footnote-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: READ_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: ALLOWED_EMAIL_DOMAINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-5.4-mini-2026-03-17
+      - key: JUDGE_CHAT_MODEL
+        value: gpt-5.4-nano-2026-03-17
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: DAILY_SPEND_CAP_USD
+        value: "0.05"
+      - key: ONLINE_JUDGE_SAMPLE_RATE
+        value: "0.05"
+      - key: COHERE_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
+      - key: REDIS_URL
+        value: ""
+        # Optional Free Key Value (replace value: "" above with fromService below):
+        # fromService:
+        #   type: redis
+        #   name: footnote-redis
+        #   property: connectionString
+
+  # - type: redis
+  #   name: footnote-redis
+  #   plan: free
+  #   maxmemoryPolicy: noeviction
+  #   ipAllowList: []
+
+  - type: web
+    name: footnote-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_APP_NAME
+        value: Footnote
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
