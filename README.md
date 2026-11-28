@@ -25,7 +25,7 @@ A RAG assistant over SEC 10-K and 10-Q filings that streams answers sentence by 
 
 </details>
 
-> **TODO (Demo):** Add a live URL if deployed (and optionally supplement screenshots with a short GIF).
+**Live Demo:** [https://footnote-web-nr5v.onrender.com](https://footnote-web-nr5v.onrender.com) *(invite-only sign-in; free-tier API spins down after 15 min idle, so the first request takes ~1 minute — see [Deployment & Spend Guards](docs/deployment.md)).*
 
 ## Highlights
 
