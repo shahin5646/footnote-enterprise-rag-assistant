@@ -29,13 +29,24 @@ describe('LoginDialog', () => {
     expect(screen.getByText('Invite-only')).toBeInTheDocument();
     expect(screen.getByText(/SEC 10-K \/ 10-Q · FY21-FY25/i)).toBeInTheDocument();
 
-    const emailInput = screen.getByLabelText('Work email');
+    const emailInput = screen.getByLabelText('Work email') as HTMLInputElement;
     const passwordInput = screen.getByLabelText('Password') as HTMLInputElement;
     expect(emailInput).toHaveFocus();
+    expect(emailInput.value).toBe('test@gmail.com');
+    expect(passwordInput.value).toBe('12345678');
     expect(passwordInput.type).toBe('password');
 
     fireEvent.click(screen.getByRole('button', { name: 'Show password' }));
     expect(passwordInput.type).toBe('text');
+
+    fireEvent.change(emailInput, { target: { value: '  analyst@driftwoodcapital.com  ' } });
+    fireEvent.change(passwordInput, { target: { value: 'secret-pass' } });
+    expect(emailInput.value).toBe('analyst@driftwoodcapital.com');
+    expect(passwordInput.value).toBe('secret-pass');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use demo account' }));
+    expect(emailInput.value).toBe('test@gmail.com');
+    expect(passwordInput.value).toBe('12345678');
 
     fireEvent.change(emailInput, { target: { value: '  analyst@driftwoodcapital.com  ' } });
     fireEvent.change(passwordInput, { target: { value: 'secret-pass' } });

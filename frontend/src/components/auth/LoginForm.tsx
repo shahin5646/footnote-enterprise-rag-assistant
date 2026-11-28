@@ -21,6 +21,9 @@ export interface LoginFormProps {
   onSuccess?: () => void;
 }
 
+const DEMO_EMAIL = 'test@gmail.com';
+const DEMO_PASSWORD = '12345678';
+
 export function LoginForm({
   headingId,
   headingAs = 'h1',
@@ -31,11 +34,17 @@ export function LoginForm({
   const emailId = useId();
   const passwordId = useId();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const fillDemoCredentials = (): void => {
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    setError(null);
+  };
 
   const HeadingTag = headingAs;
 
@@ -94,7 +103,25 @@ export function LoginForm({
           </div>
         )}
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
+        <div
+          data-testid="demo-credentials-box"
+          className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dce0dd] bg-[#f6f7f6]/80 px-3 py-2 text-xs text-[#2c332f] dark:border-[#2b3531] dark:bg-[#111715] dark:text-[#cbd3cf]"
+        >
+          <div>
+            <span className="font-medium text-[#161b18] dark:text-[#e8ecea]">Demo login:</span>{' '}
+            <code className="font-mono text-[11px]">{DEMO_EMAIL}</code> /{' '}
+            <code className="font-mono text-[11px]">{DEMO_PASSWORD}</code>
+          </div>
+          <button
+            type="button"
+            onClick={fillDemoCredentials}
+            className="font-medium text-[#1f5e43] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f5e43] dark:text-emerald-400"
+          >
+            Use demo account
+          </button>
+        </div>
+
+        <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-4">
           <div>
             <label
               htmlFor={emailId}
@@ -191,7 +218,7 @@ export function LoginForm({
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#dce0dd]/80 pt-3.5 text-[11px] text-[#5b6560] dark:border-[#2b3531]/80 dark:text-[#94a09a]">
           <span>SEC {COVERED_FORMS} · {COVERED_FY_SPAN}</span>
-          <span>Driftwood email only</span>
+          <span>Invite-only access</span>
         </div>
       </div>
     </div>

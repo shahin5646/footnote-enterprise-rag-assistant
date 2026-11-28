@@ -65,4 +65,4 @@ Operational limits of the free demo setup:
 - **Database connection on Render:** `DATABASE_URL` must use the Supabase **session pooler** string (port `5432`), because the direct host is IPv6-only.
 - **Do not use the transaction pooler (port `6543`):** The app does not disable the `asyncpg` prepared-statement cache.
 - **Database password encoding:** Passwords containing special characters must be percent-encoded in the connection string.
-- **Access model:** There is no shared demo login; access is by invitation (`profiles` table).
+- **Access model:** Demo sign-in uses a provisioned recruiter demo account (`profiles` table + `ALLOWED_EMAIL_DOMAINS`), while unprovisioned accounts remain blocked by invite-only enforcement.
