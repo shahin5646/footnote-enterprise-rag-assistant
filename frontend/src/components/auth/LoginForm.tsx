@@ -21,8 +21,8 @@ export interface LoginFormProps {
   onSuccess?: () => void;
 }
 
-const DEMO_EMAIL = 'test@gmail.com';
-const DEMO_PASSWORD = '12345678';
+const DEMO_EMAIL = 'shahinok1912@email.com';
+const DEMO_PASSWORD = '1416335095';
 
 export function LoginForm({
   headingId,
@@ -34,8 +34,8 @@ export function LoginForm({
   const emailId = useId();
   const passwordId = useId();
 
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -117,7 +117,7 @@ export function LoginForm({
             onClick={fillDemoCredentials}
             className="font-medium text-[#1f5e43] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f5e43] dark:text-emerald-400"
           >
-            Use demo account
+            Auto-fill demo login
           </button>
         </div>
 

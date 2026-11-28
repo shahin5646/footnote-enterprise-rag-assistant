@@ -32,21 +32,16 @@ describe('LoginDialog', () => {
     const emailInput = screen.getByLabelText('Work email') as HTMLInputElement;
     const passwordInput = screen.getByLabelText('Password') as HTMLInputElement;
     expect(emailInput).toHaveFocus();
-    expect(emailInput.value).toBe('test@gmail.com');
-    expect(passwordInput.value).toBe('12345678');
+    expect(emailInput.value).toBe('');
+    expect(passwordInput.value).toBe('');
     expect(passwordInput.type).toBe('password');
 
     fireEvent.click(screen.getByRole('button', { name: 'Show password' }));
     expect(passwordInput.type).toBe('text');
 
-    fireEvent.change(emailInput, { target: { value: '  analyst@driftwoodcapital.com  ' } });
-    fireEvent.change(passwordInput, { target: { value: 'secret-pass' } });
-    expect(emailInput.value).toBe('analyst@driftwoodcapital.com');
-    expect(passwordInput.value).toBe('secret-pass');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Use demo account' }));
-    expect(emailInput.value).toBe('test@gmail.com');
-    expect(passwordInput.value).toBe('12345678');
+    fireEvent.click(screen.getByRole('button', { name: 'Auto-fill demo login' }));
+    expect(emailInput.value).toBe('shahinok1912@email.com');
+    expect(passwordInput.value).toBe('1416335095');
 
     fireEvent.change(emailInput, { target: { value: '  analyst@driftwoodcapital.com  ' } });
     fireEvent.change(passwordInput, { target: { value: 'secret-pass' } });
